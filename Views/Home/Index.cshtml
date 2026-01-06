@@ -1,0 +1,133 @@
+﻿@{
+    ViewData["Title"] = "Accueil";
+}
+
+<!-- Hero Section -->
+<div class="bg-primary text-white rounded-3 p-5 mb-5 shadow">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+          <h1 class="display-4 fw-bold">
+  <i class="bi bi-shop"></i> Bienvenue sur MonMagasin
+  </h1>
+         <p class="lead">
+  Votre solution complète de gestion de magasin. 
+  Gérez vos stocks, ventes, achats et bien plus encore!
+  </p>
+   <div class="d-flex gap-3 mt-4">
+<a asp-controller="Boutique" asp-action="Index" class="btn btn-light btn-lg">
+      <i class="bi bi-bag"></i> Découvrir nos produits
+  </a>
+     @if (User.Identity != null && !User.Identity.IsAuthenticated)
+       {
+<a asp-controller="Account" asp-action="Register" class="btn btn-outline-light btn-lg">
+       <i class="bi bi-person-plus"></i> Créer un compte
+ </a>
+      }
+ </div>
+    </div>
+     <div class="col-md-4 text-center d-none d-md-block">
+      <i class="bi bi-shop-window" style="font-size: 10rem; opacity: 0.5;"></i>
+     </div>
+    </div>
+</div>
+
+<!-- Fonctionnalités -->
+<div class="row mb-5">
+    <div class="col-12 text-center mb-4">
+        <h2>Fonctionnalités</h2>
+        <p class="text-muted">Tout ce dont vous avez besoin pour gérer votre magasin</p>
+    </div>
+
+    <div class="col-md-3 mb-4">
+    <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+    <i class="bi bi-box-seam text-primary" style="font-size: 3rem;"></i>
+  <h5 class="card-title mt-3">Gestion des Stocks</h5>
+              <p class="card-text text-muted">
+      Suivez vos produits en temps réel avec alertes de stock faible.
+    </p>
+  </div>
+</div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+    <div class="card h-100 shadow-sm text-center">
+  <div class="card-body">
+      <i class="bi bi-cash-stack text-success" style="font-size: 3rem;"></i>
+     <h5 class="card-title mt-3">Gestion des Ventes</h5>
+     <p class="card-text text-muted">
+   Enregistrez vos ventes et générez des factures automatiquement.
+    </p>
+  </div>
+     </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+        <div class="card h-100 shadow-sm text-center">
+   <div class="card-body">
+         <i class="bi bi-truck text-info" style="font-size: 3rem;"></i>
+   <h5 class="card-title mt-3">Gestion des Achats</h5>
+     <p class="card-text text-muted">
+     Gérez vos commandes fournisseurs et réceptions de marchandises.
+       </p>
+            </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 mb-4">
+<div class="card h-100 shadow-sm text-center">
+      <div class="card-body">
+        <i class="bi bi-people text-warning" style="font-size: 3rem;"></i>
+       <h5 class="card-title mt-3">Gestion des Employés</h5>
+     <p class="card-text text-muted">
+Attribuez des rôles et permissions à vos équipes.
+      </p>
+     </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action -->
+@if (User.Identity != null && User.Identity.IsAuthenticated)
+{
+    @if (User.IsInRole("Admin") || User.IsInRole("Employe"))
+    {
+  <div class="bg-light rounded-3 p-5 text-center">
+     <h3>Accéder à l'administration</h3>
+   <p class="text-muted">Gérez votre magasin depuis le tableau de bord</p>
+     <a asp-controller="Dashboard" asp-action="Index" class="btn btn-primary btn-lg">
+<i class="bi bi-speedometer2"></i> Ouvrir le Dashboard
+  </a>
+        </div>
+    }
+    else
+ {
+        <div class="bg-light rounded-3 p-5 text-center">
+        <h3>Bienvenue, @User.Identity.Name!</h3>
+     <p class="text-muted">Explorez notre catalogue et passez vos commandes</p>
+     <div class="d-flex gap-3 justify-content-center">
+  <a asp-controller="Boutique" asp-action="Index" class="btn btn-primary btn-lg">
+    <i class="bi bi-bag"></i> Voir la boutique
+        </a>
+     <a asp-controller="Commandes" asp-action="MesCommandes" class="btn btn-outline-primary btn-lg">
+         <i class="bi bi-clock-history"></i> Mes commandes
+       </a>
+     </div>
+   </div>
+    }
+}
+else
+{
+    <div class="bg-light rounded-3 p-5 text-center">
+ <h3>Rejoignez-nous!</h3>
+        <p class="text-muted">Créez un compte pour profiter de toutes les fonctionnalités</p>
+  <div class="d-flex gap-3 justify-content-center">
+     <a asp-controller="Account" asp-action="Register" class="btn btn-success btn-lg">
+       <i class="bi bi-person-plus"></i> S'inscrire
+  </a>
+   <a asp-controller="Account" asp-action="Login" class="btn btn-outline-primary btn-lg">
+     <i class="bi bi-box-arrow-in-right"></i> Se connecter
+  </a>
+     </div>
+    </div>
+}

@@ -1,0 +1,93 @@
+@model Store.Models.Produit
+@{
+    ViewData["Title"] = "Nouveau Produit";
+}
+
+<h2><i class="bi bi-plus-circle"></i> Nouveau Produit</h2>
+
+<div class="row">
+    <div class="col-md-8">
+ <div class="card shadow">
+     <div class="card-body">
+         <form asp-action="Create">
+ <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="row">
+       <div class="col-md-4 mb-3">
+          <label asp-for="Code" class="form-label"></label>
+     <input asp-for="Code" class="form-control" placeholder="EX: PROD001" />
+  <span asp-validation-for="Code" class="text-danger"></span>
+        </div>
+    <div class="col-md-8 mb-3">
+  <label asp-for="Nom" class="form-label"></label>
+ <input asp-for="Nom" class="form-control" />
+      <span asp-validation-for="Nom" class="text-danger"></span>
+ </div>
+    </div>
+
+          <div class="mb-3">
+   <label asp-for="Description" class="form-label"></label>
+  <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+  <span asp-validation-for="Description" class="text-danger"></span>
+       </div>
+
+        <div class="row">
+     <div class="col-md-4 mb-3">
+   <label asp-for="CategorieId" class="form-label"></label>
+       <select asp-for="CategorieId" class="form-select" asp-items="@(ViewData["CategorieId"] as SelectList)">
+         <option value="">-- Sélectionner --</option>
+            </select>
+       <span asp-validation-for="CategorieId" class="text-danger"></span>
+</div>
+          <div class="col-md-4 mb-3">
+  <label asp-for="Prix" class="form-label"></label>
+    <div class="input-group">
+     <input asp-for="Prix" class="form-control" />
+  <span class="input-group-text">DH</span>
+         </div>
+         <span asp-validation-for="Prix" class="text-danger"></span>
+     </div>
+        <div class="col-md-4 mb-3">
+     <label asp-for="QuantiteEnStock" class="form-label"></label>
+          <input asp-for="QuantiteEnStock" class="form-control" />
+   <span asp-validation-for="QuantiteEnStock" class="text-danger"></span>
+   </div>
+      </div>
+
+   <div class="row">
+          <div class="col-md-4 mb-3">
+<label asp-for="SeuilAlerte" class="form-label"></label>
+     <input asp-for="SeuilAlerte" class="form-control" value="10" />
+<span asp-validation-for="SeuilAlerte" class="text-danger"></span>
+ <small class="text-muted">Alerte quand le stock atteint ce niveau</small>
+ </div>
+  <div class="col-md-8 mb-3">
+       <label asp-for="ImageUrl" class="form-label"></label>
+    <input asp-for="ImageUrl" class="form-control" placeholder="https://..." />
+     <span asp-validation-for="ImageUrl" class="text-danger"></span>
+  </div>
+      </div>
+
+   <div class="mb-3 form-check">
+       <input asp-for="EstActif" class="form-check-input" checked />
+          <label asp-for="EstActif" class="form-check-label"></label>
+    </div>
+
+  <hr />
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-success">
+         <i class="bi bi-check-circle"></i> Créer
+  </button>
+        <a asp-action="Index" class="btn btn-secondary">
+       <i class="bi bi-arrow-left"></i> Annuler
+   </a>
+   </div>
+            </form>
+    </div>
+    </div>
+ </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

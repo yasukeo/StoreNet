@@ -1,0 +1,55 @@
+@model Store.Models.Categorie
+@{
+    ViewData["Title"] = "Supprimer - " + Model.Nom;
+}
+
+<h2 class="text-danger"><i class="bi bi-trash"></i> Supprimer la catégorie</h2>
+
+<div class="card shadow border-danger">
+    <div class="card-body">
+        @if (Model.Produits.Any())
+  {
+   <div class="alert alert-danger">
+      <i class="bi bi-exclamation-octagon"></i> 
+       <strong>Impossible de supprimer!</strong> 
+    Cette catégorie contient @Model.Produits.Count produit(s). 
+         Veuillez d'abord déplacer ou supprimer ces produits.
+ </div>
+      }
+  else
+ {
+   <div class="alert alert-warning">
+    <i class="bi bi-exclamation-triangle"></i> 
+ <strong>Attention!</strong> Cette action est irréversible.
+      </div>
+      }
+
+  <dl class="row">
+            <dt class="col-sm-3">Nom</dt>
+   <dd class="col-sm-9">@Model.Nom</dd>
+
+        <dt class="col-sm-3">Description</dt>
+  <dd class="col-sm-9">@(Model.Description ?? "-")</dd>
+
+          <dt class="col-sm-3">Nombre de produits</dt>
+<dd class="col-sm-9">@Model.Produits.Count</dd>
+  </dl>
+
+   <hr />
+
+        <form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+  <div class="d-flex gap-2">
+@if (!Model.Produits.Any())
+      {
+      <button type="submit" class="btn btn-danger">
+  <i class="bi bi-trash"></i> Confirmer la suppression
+      </button>
+ }
+  <a asp-action="Index" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Retour
+       </a>
+            </div>
+        </form>
+    </div>
+</div>

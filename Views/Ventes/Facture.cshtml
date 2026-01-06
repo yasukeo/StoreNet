@@ -1,0 +1,117 @@
+@model Store.Models.Vente
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Facture @Model.NumeroFacture</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 30px; }
+        .logo { font-size: 24px; font-weight: bold; color: #0d6efd; }
+      .facture-info { float: right; text-align: right; }
+        .client-info { margin-bottom: 30px; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 30px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f8f9fa; }
+        .text-right { text-align: right; }
+        .total-section { float: right; width: 300px; }
+        .total-row { display: flex; justify-content: space-between; padding: 8px 0; }
+        .grand-total { font-size: 18px; font-weight: bold; border-top: 2px solid #333; padding-top: 10px; }
+        .footer { margin-top: 50px; text-align: center; color: #666; font-size: 12px; }
+  @@media print {
+  body { margin: 0; }
+          .no-print { display: none; }
+        }
+  </style>
+</head>
+<body>
+    <div class="no-print" style="margin-bottom: 20px;">
+   <button onclick="window.print()" style="padding: 10px 20px; cursor: pointer;">
+            ??? Imprimer
+        </button>
+      <button onclick="window.close()" style="padding: 10px 20px; cursor: pointer;">
+         ?? Fermer
+   </button>
+  </div>
+
+    <div class="header">
+        <div class="logo">?? MonMagasin</div>
+        <div class="facture-info">
+      <h2>FACTURE</h2>
+            <p><strong>N°:</strong> @Model.NumeroFacture</p>
+  <p><strong>Date:</strong> @Model.DateVente.ToString("dd/MM/yyyy")</p>
+        </div>
+        <div style="clear: both;"></div>
+    </div>
+
+    <div class="client-info">
+        <h4>Facturé à:</h4>
+     @if (Model.Client != null)
+{
+            <p>
+      <strong>@Model.Client.NomComplet</strong><br />
+         @Model.Client.Adresse<br />
+        @Model.Client.CodePostal @Model.Client.Ville<br />
+      @Model.Client.Email
+            </p>
+        }
+        else
+        {
+            <p>Client anonyme</p>
+      }
+    </div>
+
+  <table>
+        <thead>
+       <tr>
+ <th>Description</th>
+    <th class="text-right">Qté</th>
+       <th class="text-right">Prix Unit.</th>
+         <th class="text-right">Total</th>
+            </tr>
+        </thead>
+  <tbody>
+            @foreach (var ligne in Model.LignesVente)
+      {
+   <tr>
+    <td>
+    @ligne.Produit.Nom<br />
+         <small style="color: #666;">Réf: @ligne.Produit.Code</small>
+    </td>
+         <td class="text-right">@ligne.Quantite</td>
+                 <td class="text-right">@ligne.PrixUnitaire.ToString("N2") DH</td>
+     <td class="text-right">@ligne.SousTotal.ToString("N2") DH</td>
+                </tr>
+       }
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <div class="total-row">
+            <span>Sous-total:</span>
+            <span>@Model.MontantTotal.ToString("N2") DH</span>
+        </div>
+        @if (Model.Remise > 0)
+        {
+          <div class="total-row" style="color: red;">
+      <span>Remise:</span>
+         <span>-@Model.Remise.ToString("N2") DH</span>
+ </div>
+        }
+        <div class="total-row grand-total">
+  <span>TOTAL:</span>
+  <span>@Model.MontantNet.ToString("N2") DH</span>
+        </div>
+    </div>
+
+    <div style="clear: both;"></div>
+
+    <div class="footer">
+        <p>Merci pour votre achat!</p>
+        <p>MonMagasin - Gestion de Magasin | Contact: contact@monmagasin.com</p>
+    </div>
+</body>
+</html>

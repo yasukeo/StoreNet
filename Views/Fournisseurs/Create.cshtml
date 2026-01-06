@@ -1,0 +1,71 @@
+@model Store.Models.Fournisseur
+@{
+    ViewData["Title"] = "Nouveau Fournisseur";
+}
+
+<h2><i class="bi bi-plus-circle"></i> Nouveau Fournisseur</h2>
+
+<div class="row">
+    <div class="col-md-8">
+     <div class="card shadow">
+  <div class="card-body">
+   <form asp-action="Create">
+      <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+     <div class="mb-3">
+     <label asp-for="Nom" class="form-label"></label>
+  <input asp-for="Nom" class="form-control" />
+     <span asp-validation-for="Nom" class="text-danger"></span>
+  </div>
+
+     <div class="row">
+     <div class="col-md-6 mb-3">
+<label asp-for="Contact" class="form-label"></label>
+          <input asp-for="Contact" class="form-control" placeholder="Personne de contact" />
+  </div>
+   <div class="col-md-6 mb-3">
+     <label asp-for="Telephone" class="form-label"></label>
+     <input asp-for="Telephone" class="form-control" />
+     </div>
+  </div>
+
+       <div class="mb-3">
+ <label asp-for="Email" class="form-label"></label>
+       <input asp-for="Email" class="form-control" type="email" />
+   <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+      <div class="mb-3">
+   <label asp-for="Adresse" class="form-label"></label>
+       <input asp-for="Adresse" class="form-control" />
+    </div>
+
+         <div class="row">
+  <div class="col-md-6 mb-3">
+  <label asp-for="Ville" class="form-label"></label>
+       <input asp-for="Ville" class="form-control" />
+    </div>
+    <div class="col-md-6 mb-3">
+    <label asp-for="Pays" class="form-label"></label>
+      <input asp-for="Pays" class="form-control" value="Maroc" />
+   </div>
+      </div>
+
+       <hr />
+            <div class="d-flex gap-2">
+  <button type="submit" class="btn btn-success">
+ <i class="bi bi-check-circle"></i> Créer
+        </button>
+     <a asp-action="Index" class="btn btn-secondary">
+ <i class="bi bi-arrow-left"></i> Annuler
+  </a>
+    </div>
+ </form>
+     </div>
+     </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,123 @@
+@{
+    ViewData["Title"] = "Nouvelle Vente";
+    var produits = ViewData["Produits"] as IEnumerable<dynamic>;
+}
+
+<h2><i class="bi bi-cart-plus"></i> Nouvelle Vente</h2>
+
+<div class="row">
+    <div class="col-md-8">
+<div class="card shadow">
+   <div class="card-body">
+ <form asp-action="Create" method="post" id="venteForm">
+   <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="mb-3">
+       <label class="form-label">Notes (optionnel)</label>
+      <input type="text" name="notes" class="form-control" placeholder="Notes sur la vente..." />
+    </div>
+
+     <hr />
+  <h5><i class="bi bi-box-seam"></i> Produits</h5>
+
+    <div id="lignesContainer">
+        <div class="ligne-produit row g-2 mb-2">
+<div class="col-md-6">
+      <select name="produitIds" class="form-select produit-select" required>
+ <option value="">-- Sélectionner un produit --</option>
+   @if (produits != null)
+    {
+       @foreach (var p in produits)
+    {
+    <option value="@p.Id" data-prix="@p.Display">@p.Display</option>
+       }
+        }
+</select>
+     </div>
+   <div class="col-md-2">
+      <input type="number" name="quantites" class="form-control quantite-input" 
+       value="1" min="1" placeholder="Qté" required />
+    </div>
+ <div class="col-md-3">
+            <input type="number" name="prixUnitaires" class="form-control prix-input" 
+    step="0.01" placeholder="Prix" required />
+   </div>
+ <div class="col-md-1">
+      <button type="button" class="btn btn-danger btn-remove-ligne">
+       <i class="bi bi-trash"></i>
+    </button>
+      </div>
+ </div>
+    </div>
+
+    <button type="button" class="btn btn-outline-primary mb-3" id="btnAddLigne">
+     <i class="bi bi-plus"></i> Ajouter un produit
+      </button>
+
+  <hr />
+       <div class="row">
+    <div class="col-md-6">
+   <label class="form-label">Remise globale</label>
+  <div class="input-group">
+     <input type="number" name="remiseGlobale" class="form-control" value="0" step="0.01" min="0" />
+             <span class="input-group-text">DH</span>
+   </div>
+       </div>
+     </div>
+
+    <hr />
+   <button type="submit" class="btn btn-success btn-lg">
+ <i class="bi bi-check-circle"></i> Enregistrer la vente
+  </button>
+  <a asp-action="Index" class="btn btn-secondary btn-lg">Annuler</a>
+      </form>
+  </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+  <div class="card shadow bg-light">
+ <div class="card-header">
+     <i class="bi bi-calculator"></i> Récapitulatif
+   </div>
+     <div class="card-body">
+<div id="recapitulatif">
+     <p class="text-muted">Ajoutez des produits pour voir le récapitulatif</p>
+   </div>
+    </div>
+  </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+const container = document.getElementById('lignesContainer');
+       const btnAdd = document.getElementById('btnAddLigne');
+
+     // Template pour une nouvelle ligne
+     function createLigne() {
+        const ligne = document.querySelector('.ligne-produit').cloneNode(true);
+    ligne.querySelector('select').value = '';
+   ligne.querySelector('.quantite-input').value = 1;
+      ligne.querySelector('.prix-input').value = '';
+      return ligne;
+     }
+
+  // Ajouter une ligne
+            btnAdd.addEventListener('click', function() {
+      container.appendChild(createLigne());
+   });
+
+            // Supprimer une ligne
+   container.addEventListener('click', function(e) {
+    if (e.target.closest('.btn-remove-ligne')) {
+    const lignes = container.querySelectorAll('.ligne-produit');
+ if (lignes.length > 1) {
+    e.target.closest('.ligne-produit').remove();
+    }
+  }
+         });
+        });
+    </script>
+}

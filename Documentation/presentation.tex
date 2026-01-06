@@ -1,0 +1,211 @@
+% Présentation - Gestion de Magasin
+% Format Beamer
+
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+
+\title{Gestion d'un Magasin}
+\subtitle{Application Web ASP.NET Core}
+\author{[Votre Nom]}
+\institute{[Votre École]}
+\date{\today}
+
+\begin{document}
+
+%==========================================
+\begin{frame}
+\titlepage
+\end{frame}
+
+%==========================================
+\begin{frame}{Plan de la Présentation}
+\tableofcontents
+\end{frame}
+
+%==========================================
+\section{Introduction}
+%==========================================
+
+\begin{frame}{Contexte du Projet}
+\begin{itemize}
+    \item \textbf{Objectif:} Créer une application de gestion de magasin
+    \item \textbf{Utilisateurs:}
+    \begin{itemize}
+     \item Administrateurs
+        \item Employés
+        \item Clients
+    \end{itemize}
+    \item \textbf{Besoins:} Stocks, Ventes, Achats, Employés
+\end{itemize}
+\end{frame}
+
+%==========================================
+\section{Technologies}
+%==========================================
+
+\begin{frame}{Technologies Utilisées}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Backend}
+\begin{itemize}
+    \item ASP.NET Core 10
+  \item C\#
+ \item Entity Framework Core
+    \item ASP.NET Identity
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Frontend \& Base de données}
+\begin{itemize}
+    \item Razor Views
+    \item Bootstrap 5
+    \item SQL Server
+    \item SSMS
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%==========================================
+\section{Architecture}
+%==========================================
+
+\begin{frame}{Architecture MVC}
+\begin{center}
+\Large
+\textbf{Model - View - Controller}
+\end{center}
+
+\begin{itemize}
+    \item \textbf{Model:} Entités (Produit, Vente, Utilisateur...)
+    \item \textbf{View:} Pages Razor (.cshtml)
+    \item \textbf{Controller:} Logique métier
+\end{itemize}
+
+\vspace{0.5cm}
+\textit{+ Entity Framework Core pour l'accès aux données}
+\end{frame}
+
+\begin{frame}{Entités Principales}
+\begin{itemize}
+    \item \textbf{Produit:} Code, Nom, Prix, Stock, Catégorie
+    \item \textbf{Vente:} Facture, Client, Produits vendus
+    \item \textbf{Achat:} Commande fournisseur, Réception stock
+    \item \textbf{Commande:} Commande client en ligne
+    \item \textbf{Utilisateur:} Admin, Employé, Client
+\end{itemize}
+\end{frame}
+
+%==========================================
+\section{Fonctionnalités}
+%==========================================
+
+\begin{frame}{Gestion des Stocks}
+\begin{itemize}
+    \item CRUD complet des produits
+ \item Catégorisation
+    \item \textcolor{red}{Alertes stock faible}
+    \item \textcolor{red}{Rupture de stock}
+    \item Seuil d'alerte configurable
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Gestion des Ventes}
+\begin{itemize}
+    \item Enregistrement des ventes
+    \item Génération automatique de factures
+    \item Numérotation automatique
+    \item Application de remises
+    \item Mise à jour du stock automatique
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Gestion des Achats}
+\begin{itemize}
+    \item Commandes fournisseurs
+    \item Suivi des livraisons
+    \item Réception = Mise à jour du stock
+    \item Historique par fournisseur
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Gestion des Employés}
+\begin{itemize}
+  \item Création de comptes
+    \item Attribution de rôles
+    \begin{itemize}
+  \item \textbf{Admin:} Accès complet
+  \item \textbf{Employé:} Gestion quotidienne
+        \item \textbf{Client:} Boutique + Commandes
+    \end{itemize}
+    \item Activation/Désactivation
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Dashboard}
+\begin{itemize}
+    \item Statistiques temps réel
+    \item Ventes du jour/mois
+    \item Alertes de stock
+    \item Commandes en attente
+    \item Accès rapides
+\end{itemize}
+\end{frame}
+
+%==========================================
+\section{Démonstration}
+%==========================================
+
+\begin{frame}{Démonstration}
+\begin{center}
+\Large
+\textbf{Démonstration de l'Application}
+
+\vspace{1cm}
+\normalsize
+\begin{itemize}
+    \item Connexion Admin
+    \item Dashboard
+    \item Gestion des produits
+    \item Création d'une vente
+    \item Boutique client
+\end{itemize}
+\end{center}
+\end{frame}
+
+%==========================================
+\section{Conclusion}
+%==========================================
+
+\begin{frame}{Conclusion}
+\textbf{Fonctionnalités réalisées:}
+\begin{itemize}
+    \item[$\checkmark$] Gestion des stocks avec alertes
+    \item[$\checkmark$] Gestion des ventes et factures
+    \item[$\checkmark$] Gestion des achats fournisseurs
+    \item[$\checkmark$] Gestion des employés
+    \item[$\checkmark$] Système de rôles et permissions
+\end{itemize}
+
+\vspace{0.5cm}
+\textbf{Améliorations possibles:}
+\begin{itemize}
+    \item Paiement en ligne
+    \item Exports PDF/Excel
+    \item Application mobile
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\begin{center}
+\Huge \textbf{Merci!}
+
+\vspace{1cm}
+\Large Questions?
+\end{center}
+\end{frame}
+
+\end{document}

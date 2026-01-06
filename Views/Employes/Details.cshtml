@@ -1,0 +1,89 @@
+@model Store.Models.Utilisateur
+@{
+    ViewData["Title"] = Model.NomComplet;
+    var roles = ViewData["Roles"] as IList<string>;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+ <h2><i class="bi bi-person"></i> @Model.NomComplet</h2>
+    <div>
+ <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+   <i class="bi bi-pencil"></i> Modifier
+    </a>
+   <a asp-action="Index" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Retour
+    </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+     <div class="card shadow">
+   <div class="card-header">
+    <i class="bi bi-info-circle"></i> Informations personnelles
+        </div>
+   <div class="card-body">
+      <dl>
+ <dt>Nom complet</dt>
+   <dd class="fs-5">@Model.NomComplet</dd>
+
+<dt>Email</dt>
+  <dd>@Model.Email</dd>
+
+<dt>Téléphone</dt>
+     <dd>@(Model.PhoneNumber ?? "-")</dd>
+
+       <dt>Poste</dt>
+     <dd>@(Model.Poste ?? "-")</dd>
+
+   <dt>Date d'embauche</dt>
+     <dd>@(Model.DateEmbauche?.ToString("dd MMMM yyyy") ?? "-")</dd>
+       </dl>
+      </div>
+   </div>
+ </div>
+
+    <div class="col-md-6">
+    <div class="card shadow mb-4">
+  <div class="card-header">
+      <i class="bi bi-shield"></i> Accès et permissions
+          </div>
+<div class="card-body">
+       <dl>
+      <dt>Rôle(s)</dt>
+   <dd>
+   @if (roles != null && roles.Any())
+        {
+     @foreach (var role in roles)
+        {
+       @if (role == "Admin")
+   {
+<span class="badge bg-danger fs-6">@role</span>
+        }
+          else
+ {
+   <span class="badge bg-primary fs-6">@role</span>
+   }
+     }
+      }
+      </dd>
+
+        <dt>Statut du compte</dt>
+<dd>
+     @if (Model.EstActif)
+    {
+       <span class="badge bg-success fs-6">Actif</span>
+        }
+   else
+ {
+       <span class="badge bg-secondary fs-6">Inactif</span>
+  }
+  </dd>
+
+ <dt>Date d'inscription</dt>
+      <dd>@Model.DateInscription.ToString("dd/MM/yyyy")</dd>
+    </dl>
+         </div>
+    </div>
+  </div>
+</div>

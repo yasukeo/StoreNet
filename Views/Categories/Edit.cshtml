@@ -1,0 +1,46 @@
+@model Store.Models.Categorie
+@{
+    ViewData["Title"] = "Modifier - " + Model.Nom;
+}
+
+<h2><i class="bi bi-pencil"></i> Modifier la Catégorie</h2>
+
+<div class="row">
+    <div class="col-md-6">
+ <div class="card shadow">
+       <div class="card-body">
+ <form asp-action="Edit">
+   <input type="hidden" asp-for="Id" />
+           <input type="hidden" asp-for="DateCreation" />
+ <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+   <div class="mb-3">
+     <label asp-for="Nom" class="form-label"></label>
+         <input asp-for="Nom" class="form-control" />
+          <span asp-validation-for="Nom" class="text-danger"></span>
+     </div>
+
+       <div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+  <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+          <hr />
+       <div class="d-flex gap-2">
+ <button type="submit" class="btn btn-primary">
+   <i class="bi bi-check-circle"></i> Enregistrer
+         </button>
+       <a asp-action="Index" class="btn btn-secondary">
+   <i class="bi bi-arrow-left"></i> Annuler
+        </a>
+    </div>
+ </form>
+    </div>
+     </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,304 @@
+% Rapport de Projet - Gestion de Magasin
+% Généré automatiquement
+
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+
+\geometry{margin=2.5cm}
+
+% Configuration des listings pour le code
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!60!black},
+    stringstyle=\color{orange}
+}
+
+\title{
+    \vspace{2cm}
+    \textbf{Rapport de Projet}\\
+    \Large Gestion d'un Magasin\\
+    \vspace{1cm}
+    \large Application Web avec ASP.NET Core MVC\\
+    \vspace{2cm}
+}
+\author{[Votre Nom]}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+%==========================================
+\chapter{Introduction}
+%==========================================
+
+\section{Contexte du Projet}
+Ce projet consiste en la création d'une application web de gestion de magasin permettant de gérer efficacement les opérations quotidiennes d'un commerce.
+
+\section{Objectifs}
+\begin{itemize}
+    \item Gérer les stocks de produits avec alertes automatiques
+    \item Enregistrer et suivre les ventes
+    \item Gérer les commandes clients
+    \item Suivre les achats auprès des fournisseurs
+    \item Gérer les employés et leurs permissions
+    \item Générer des factures automatiquement
+\end{itemize}
+
+\section{Technologies Utilisées}
+\begin{itemize}
+    \item \textbf{Backend:} ASP.NET Core 10 (C\#)
+    \item \textbf{Base de données:} SQL Server (SSMS)
+    \item \textbf{ORM:} Entity Framework Core 10
+    \item \textbf{Authentification:} ASP.NET Core Identity
+    \item \textbf{Frontend:} Razor Views, Bootstrap 5, Bootstrap Icons
+\end{itemize}
+
+%==========================================
+\chapter{Architecture du Projet}
+%==========================================
+
+\section{Structure des Dossiers}
+\begin{lstlisting}
+Store/
+??? Controllers/       # Contrôleurs MVC
+? ??? AccountController.cs
+?   ??? DashboardController.cs
+???? ProduitsController.cs
+?   ??? CategoriesController.cs
+?   ??? VentesController.cs
+?   ??? AchatsController.cs
+?   ??? CommandesController.cs
+?   ??? FournisseursController.cs
+?   ??? EmployesController.cs
+?   ??? BoutiqueController.cs
+??? Models/        # Entités de la base de données
+?   ??? Produit.cs
+?   ??? Categorie.cs
+?   ??? Utilisateur.cs
+?   ??? Vente.cs
+?   ??? Achat.cs
+?   ??? Commande.cs
+?   ??? ...
+??? ViewModels/          # Modèles de vue
+??? Views/ # Vues Razor
+??? Data/    # Contexte EF Core
+??? Migrations/          # Migrations de BDD
+\end{lstlisting}
+
+\section{Diagramme de Classes (Entités Principales)}
+
+\subsection{Produit}
+\begin{itemize}
+    \item Id, Code, Nom, Description
+    \item Prix, QuantiteEnStock, SeuilAlerte
+    \item CategorieId (FK), EstActif
+\end{itemize}
+
+\subsection{Vente}
+\begin{itemize}
+    \item Id, NumeroFacture, DateVente
+    \item MontantTotal, Remise, MontantNet
+    \item ClientId, VendeurId (FK)
+    \item Statut (EnAttente, Completee, Annulee, Remboursee)
+\end{itemize}
+
+\subsection{Achat}
+\begin{itemize}
+    \item Id, NumeroCommande, DateCommande
+    \item FournisseurId (FK), MontantTotal
+    \item Statut (EnAttente, Commande, Expedie, Recu, Annule)
+\end{itemize}
+
+\subsection{Utilisateur}
+\begin{itemize}
+    \item Hérite de IdentityUser
+    \item Prenom, Nom, Adresse, Ville
+    \item Poste, DateEmbauche (pour employés)
+    \item Rôles: Admin, Employe, Client
+\end{itemize}
+
+%==========================================
+\chapter{Fonctionnalités Implémentées}
+%==========================================
+
+\section{Gestion des Stocks}
+\begin{itemize}
+    \item CRUD complet des produits
+    \item Catégorisation des produits
+    \item Alertes automatiques pour stock faible
+    \item Indicateur de rupture de stock
+    \item Seuil d'alerte configurable par produit
+\end{itemize}
+
+\section{Gestion des Ventes}
+\begin{itemize}
+    \item Création de ventes avec plusieurs produits
+    \item Génération automatique de numéros de facture
+    \item Application de remises
+  \item Mise à jour automatique du stock
+  \item Impression de factures
+\end{itemize}
+
+\section{Gestion des Commandes Clients}
+\begin{itemize}
+    \item Passage de commandes en ligne
+    \item Suivi du statut (En attente ? Livrée)
+    \item Historique des commandes par client
+    \item Annulation de commandes
+\end{itemize}
+
+\section{Gestion des Achats Fournisseurs}
+\begin{itemize}
+    \item Création de commandes fournisseurs
+    \item Suivi des livraisons
+    \item Réception et mise à jour du stock
+    \item Historique par fournisseur
+\end{itemize}
+
+\section{Gestion des Employés}
+\begin{itemize}
+    \item Création de comptes employés
+    \item Attribution de rôles (Admin, Employe)
+    \item Activation/Désactivation de comptes
+ \item Permissions basées sur les rôles
+\end{itemize}
+
+\section{Dashboard Administrateur}
+\begin{itemize}
+    \item Statistiques de ventes (jour/mois)
+    \item Alertes de stock en temps réel
+    \item Commandes en attente
+  \item Accès rapides aux fonctions principales
+\end{itemize}
+
+%==========================================
+\chapter{Base de Données}
+%==========================================
+
+\section{Configuration}
+\begin{itemize}
+    \item Serveur: LAPTOP-B6I30JNV
+    \item Base de données: StoreDB
+    \item Connexion: Windows Authentication (Trusted Connection)
+\end{itemize}
+
+\section{Tables Créées}
+\begin{itemize}
+    \item AspNetUsers, AspNetRoles (Identity)
+    \item Categories
+    \item Produits
+    \item Fournisseurs
+    \item Ventes, LignesVente
+    \item Achats, LignesAchat
+\item Commandes, LignesCommande
+\item NotificationsStock
+\end{itemize}
+
+%==========================================
+\chapter{Sécurité}
+%==========================================
+
+\section{Authentification}
+\begin{itemize}
+    \item ASP.NET Core Identity
+    \item Mots de passe hashés
+    \item Cookies sécurisés
+  \item Validation email unique
+\end{itemize}
+
+\section{Autorisation}
+\begin{itemize}
+ \item Trois rôles: Admin, Employe, Client
+    \item [Authorize] sur les contrôleurs sensibles
+    \item Accès différencié selon le rôle
+\end{itemize}
+
+\section{Compte Admin par Défaut}
+\begin{itemize}
+    \item Email: admin@store.com
+    \item Mot de passe: Admin123!
+\end{itemize}
+
+%==========================================
+\chapter{Guide d'Installation}
+%==========================================
+
+\section{Prérequis}
+\begin{enumerate}
+    \item Visual Studio 2022 ou plus récent
+    \item .NET 10 SDK
+    \item SQL Server (LocalDB ou SSMS)
+\end{enumerate}
+
+\section{Étapes d'Installation}
+\begin{enumerate}
+    \item Cloner ou ouvrir le projet dans Visual Studio
+    \item Vérifier la chaîne de connexion dans \texttt{appsettings.json}
+    \item Ouvrir la Console du Gestionnaire de Packages
+    \item Exécuter: \texttt{Update-Database}
+  \item Lancer l'application (F5)
+    \item Se connecter avec admin@store.com / Admin123!
+\end{enumerate}
+
+%==========================================
+\chapter{Captures d'Écran}
+%==========================================
+
+\textit{[Insérer ici les captures d'écran de l'application]}
+
+\begin{itemize}
+    \item Page d'accueil
+ \item Dashboard administrateur
+    \item Liste des produits
+    \item Création d'une vente
+    \item Facture générée
+    \item Boutique client
+\end{itemize}
+
+%==========================================
+\chapter{Conclusion}
+%==========================================
+
+Ce projet a permis de développer une application complète de gestion de magasin couvrant les principales fonctionnalités demandées:
+\begin{itemize}
+    \item Gestion des stocks avec alertes
+    \item Gestion des ventes avec factures
+    \item Gestion des achats fournisseurs
+    \item Gestion des employés et permissions
+\end{itemize}
+
+L'application est extensible et pourrait intégrer des fonctionnalités supplémentaires comme:
+\begin{itemize}
+    \item Tableau de bord analytique avancé
+    \item Système de paiement en ligne
+    \item Application mobile
+    \item Exports PDF/Excel
+\end{itemize}
+
+%==========================================
+\chapter*{Annexes}
+\addcontentsline{toc}{chapter}{Annexes}
+%==========================================
+
+\section*{A. Structure de la Base de Données}
+\textit{[Insérer le diagramme ER généré depuis SSMS]}
+
+\section*{B. Code Source Important}
+\textit{[Inclure les extraits de code pertinents]}
+
+\end{document}

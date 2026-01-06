@@ -1,0 +1,83 @@
+@model Store.Models.Utilisateur
+@{
+    ViewData["Title"] = "Modifier - " + Model.NomComplet;
+    var currentRole = ViewData["CurrentRole"] as string;
+}
+
+<h2><i class="bi bi-pencil"></i> Modifier l'employé</h2>
+
+<div class="row">
+ <div class="col-md-8">
+        <div class="card shadow">
+   <div class="card-body">
+  <form asp-action="Edit" method="post">
+       <input type="hidden" name="id" value="@Model.Id" />
+
+    <div class="row">
+  <div class="col-md-6 mb-3">
+    <label class="form-label">Prénom</label>
+    <input type="text" name="prenom" class="form-control" value="@Model.Prenom" required />
+    </div>
+      <div class="col-md-6 mb-3">
+           <label class="form-label">Nom</label>
+      <input type="text" name="nom" class="form-control" value="@Model.Nom" required />
+  </div>
+ </div>
+
+         <div class="mb-3">
+        <label class="form-label">Email</label>
+             <input type="email" class="form-control" value="@Model.Email" disabled />
+   <small class="text-muted">L'email ne peut pas être modifié</small>
+          </div>
+
+   <div class="row">
+ <div class="col-md-6 mb-3">
+   <label class="form-label">Téléphone</label>
+        <input type="text" name="telephone" class="form-control" value="@Model.PhoneNumber" />
+ </div>
+         <div class="col-md-6 mb-3">
+  <label class="form-label">Poste</label>
+           <input type="text" name="poste" class="form-control" value="@Model.Poste" />
+  </div>
+      </div>
+
+       <div class="mb-3">
+  <label class="form-label">Rôle</label>
+ <select name="role" class="form-select">
+@if (currentRole == "Employe")
+          {
+    <option value="Employe" selected>Employé</option>
+       <option value="Admin">Administrateur</option>
+       }
+   else if (currentRole == "Admin")
+                {
+   <option value="Employe">Employé</option>
+         <option value="Admin" selected>Administrateur</option>
+   }
+        else
+   {
+           <option value="Employe">Employé</option>
+  <option value="Admin">Administrateur</option>
+ }
+     </select>
+  </div>
+
+     <div class="mb-3 form-check">
+    <input type="checkbox" name="estActif" value="true" class="form-check-input" @(Model.EstActif ? "checked" : "") />
+           <label class="form-check-label">Compte actif</label>
+ </div>
+
+         <hr />
+<div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">
+ <i class="bi bi-check-circle"></i> Enregistrer
+      </button>
+   <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Annuler
+  </a>
+          </div>
+            </form>
+    </div>
+   </div>
+    </div>
+</div>

@@ -1,0 +1,183 @@
+@model IEnumerable<Store.Models.Produit>
+@{
+    ViewData["Title"] = "Boutique";
+    var categories = ViewData["Categories"] as List<Store.Models.Categorie>;
+  var currentCategorieId = ViewData["CategorieId"]?.ToString();
+    var currentTri = ViewData["Tri"]?.ToString();
+}
+
+<!-- Hero Section -->
+<div class="row mb-4">
+    <div class="col-12">
+ <div class="bg-primary text-white p-5 rounded shadow">
+            <h1><i class="bi bi-shop"></i> Notre Boutique</h1>
+          <p class="lead mb-0">Découvrez nos produits de qualité</p>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Sidebar Filtres -->
+    <div class="col-md-3">
+      <div class="card shadow-sm mb-4">
+       <div class="card-header">
+     <i class="bi bi-funnel"></i> Filtres
+     </div>
+   <div class="card-body">
+      <form method="get">
+   <div class="mb-3">
+           <label class="form-label">Rechercher</label>
+      <input type="text" name="search" value="@ViewData["Search"]" 
+   class="form-control" placeholder="Nom du produit..." />
+  </div>
+
+         <div class="mb-3">
+               <label class="form-label">Catégorie</label>
+<select name="categorieId" class="form-select">
+    <option value="">Toutes</option>
+        @if (categories != null)
+            {
+        @foreach (var cat in categories)
+             {
+              if (currentCategorieId == cat.Id.ToString())
+         {
+       <option value="@cat.Id" selected>@cat.Nom</option>
+           }
+else
+     {
+      <option value="@cat.Id">@cat.Nom</option>
+       }
+      }
+      }
+     </select>
+       </div>
+
+ <div class="mb-3">
+       <label class="form-label">Trier par</label>
+              <select name="tri" class="form-select">
+         <option value="">Nouveautés</option>
+         @if (currentTri == "prix_asc")
+                {
+     <option value="prix_asc" selected>Prix croissant</option>
+         }
+              else
+      {
+  <option value="prix_asc">Prix croissant</option>
+   }
+         @if (currentTri == "prix_desc")
+           {
+           <option value="prix_desc" selected>Prix décroissant</option>
+          }
+  else
+               {
+                   <option value="prix_desc">Prix décroissant</option>
+    }
+     @if (currentTri == "nom")
+        {
+        <option value="nom" selected>Nom A-Z</option>
+       }
+         else
+   {
+          <option value="nom">Nom A-Z</option>
+           }
+         </select>
+   </div>
+
+     <button type="submit" class="btn btn-primary w-100">
+   <i class="bi bi-search"></i> Appliquer
+        </button>
+        </form>
+     </div>
+      </div>
+
+        <!-- Catégories rapides -->
+    <div class="card shadow-sm">
+            <div class="card-header">
+     <i class="bi bi-tags"></i> Catégories
+            </div>
+            <div class="list-group list-group-flush">
+          <a asp-action="Index" class="list-group-item list-group-item-action">
+        Toutes les catégories
+       </a>
+                @if (categories != null)
+    {
+        @foreach (var cat in categories)
+   {
+       <a asp-action="Index" asp-route-categorieId="@cat.Id" 
+             class="list-group-item list-group-item-action">
+    @cat.Nom
+             </a>
+        }
+        }
+         </div>
+      </div>
+    </div>
+
+    <!-- Produits -->
+    <div class="col-md-9">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-muted">@Model.Count() produits trouvés</span>
+   </div>
+
+<div class="row">
+            @foreach (var produit in Model)
+       {
+   <div class="col-md-4 mb-4">
+         <div class="card h-100 shadow-sm product-card">
+  @if (!string.IsNullOrEmpty(produit.ImageUrl))
+         {
+            <img src="@produit.ImageUrl" class="card-img-top" alt="@produit.Nom" style="height: 200px; object-fit: cover;" />
+     }
+     else
+     {
+       <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+      <i class="bi bi-image text-muted" style="font-size: 4rem;"></i>
+  </div>
+   }
+       <div class="card-body">
+          <span class="badge bg-secondary mb-2">@(produit.Categorie?.Nom ?? "Non classé")</span>
+       <h5 class="card-title">@produit.Nom</h5>
+          <p class="card-text text-muted small">
+      @if (!string.IsNullOrEmpty(produit.Description))
+         {
+     @(produit.Description.Length > 80 ? produit.Description.Substring(0, 80) + "..." : produit.Description)
+         }
+    </p>
+           <div class="d-flex justify-content-between align-items-center">
+              <span class="h4 text-success mb-0">@produit.Prix.ToString("C")</span>
+                 @if (produit.QuantiteEnStock > 0)
+       {
+      <span class="badge bg-success">En stock</span>
+            }
+        else
+         {
+ <span class="badge bg-danger">Rupture</span>
+}
+</div>
+            </div>
+      <div class="card-footer bg-transparent">
+  <a asp-action="Details" asp-route-id="@produit.Id" class="btn btn-primary w-100">
+   <i class="bi bi-eye"></i> Voir détails
+        </a>
+  </div>
+      </div>
+       </div>
+      }
+</div>
+
+     @if (!Model.Any())
+        {
+          <div class="alert alert-info text-center">
+       <i class="bi bi-search"></i> Aucun produit trouvé avec ces critères.
+  </div>
+        }
+    </div>
+</div>
+
+<style>
+    .product-card:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    }
+</style>

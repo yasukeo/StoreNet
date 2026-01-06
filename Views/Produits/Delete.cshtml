@@ -1,0 +1,46 @@
+@model Store.Models.Produit
+@{
+    ViewData["Title"] = "Supprimer - " + Model.Nom;
+}
+
+<h2 class="text-danger"><i class="bi bi-trash"></i> Confirmer la désactivation</h2>
+
+<div class="card shadow border-danger">
+    <div class="card-body">
+ <div class="alert alert-warning">
+  <i class="bi bi-exclamation-triangle"></i> 
+     <strong>Attention!</strong> Vous êtes sur le point de désactiver ce produit.
+    </div>
+
+     <dl class="row">
+    <dt class="col-sm-3">Code</dt>
+            <dd class="col-sm-9"><code>@Model.Code</code></dd>
+
+        <dt class="col-sm-3">Nom</dt>
+      <dd class="col-sm-9">@Model.Nom</dd>
+
+    <dt class="col-sm-3">Catégorie</dt>
+            <dd class="col-sm-9">@(Model.Categorie?.Nom ?? "-")</dd>
+
+            <dt class="col-sm-3">Prix</dt>
+    <dd class="col-sm-9">@Model.Prix.ToString("C")</dd>
+
+      <dt class="col-sm-3">Stock</dt>
+         <dd class="col-sm-9">@Model.QuantiteEnStock</dd>
+        </dl>
+
+   <hr />
+
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="Id" />
+  <div class="d-flex gap-2">
+         <button type="submit" class="btn btn-danger">
+    <i class="bi bi-trash"></i> Confirmer la désactivation
+    </button>
+       <a asp-action="Index" class="btn btn-secondary">
+          <i class="bi bi-arrow-left"></i> Annuler
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

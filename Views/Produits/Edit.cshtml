@@ -1,0 +1,89 @@
+@model Store.Models.Produit
+@{
+    ViewData["Title"] = "Modifier - " + Model.Nom;
+}
+
+<h2><i class="bi bi-pencil"></i> Modifier le Produit</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow">
+      <div class="card-body">
+     <form asp-action="Edit">
+       <input type="hidden" asp-for="Id" />
+   <input type="hidden" asp-for="DateCreation" />
+  <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+   <div class="row">
+      <div class="col-md-4 mb-3">
+    <label asp-for="Code" class="form-label"></label>
+ <input asp-for="Code" class="form-control" />
+         <span asp-validation-for="Code" class="text-danger"></span>
+ </div>
+<div class="col-md-8 mb-3">
+     <label asp-for="Nom" class="form-label"></label>
+            <input asp-for="Nom" class="form-control" />
+<span asp-validation-for="Nom" class="text-danger"></span>
+   </div>
+    </div>
+
+     <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+      <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+   <span asp-validation-for="Description" class="text-danger"></span>
+       </div>
+
+  <div class="row">
+     <div class="col-md-4 mb-3">
+  <label asp-for="CategorieId" class="form-label"></label>
+    <select asp-for="CategorieId" class="form-select" asp-items="@(ViewData["CategorieId"] as SelectList)">
+        <option value="">-- Sélectionner --</option>
+     </select>
+     </div>
+ <div class="col-md-4 mb-3">
+  <label asp-for="Prix" class="form-label"></label>
+       <div class="input-group">
+    <input asp-for="Prix" class="form-control" />
+    <span class="input-group-text">DH</span>
+        </div>
+      </div>
+    <div class="col-md-4 mb-3">
+<label asp-for="QuantiteEnStock" class="form-label"></label>
+         <input asp-for="QuantiteEnStock" class="form-control" />
+      </div>
+  </div>
+
+       <div class="row">
+      <div class="col-md-4 mb-3">
+      <label asp-for="SeuilAlerte" class="form-label"></label>
+   <input asp-for="SeuilAlerte" class="form-control" />
+          </div>
+<div class="col-md-8 mb-3">
+         <label asp-for="ImageUrl" class="form-label"></label>
+       <input asp-for="ImageUrl" class="form-control" />
+    </div>
+   </div>
+
+  <div class="mb-3 form-check">
+       <input asp-for="EstActif" class="form-check-input" />
+     <label asp-for="EstActif" class="form-check-label"></label>
+ </div>
+
+        <hr />
+    <div class="d-flex gap-2">
+<button type="submit" class="btn btn-primary">
+      <i class="bi bi-check-circle"></i> Enregistrer
+   </button>
+      <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Annuler
+  </a>
+</div>
+         </form>
+            </div>
+   </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

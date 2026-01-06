@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "Nouvelle Commande Fournisseur";
+    var fournisseurs = ViewData["FournisseurId"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+    var produits = ViewData["Produits"] as IEnumerable<dynamic>;
+}
+
+<h2><i class="bi bi-truck"></i> Nouvelle Commande Fournisseur</h2>
+
+<div class="row">
+    <div class="col-md-8">
+      <div class="card shadow">
+  <div class="card-body">
+ <form asp-action="Create" method="post">
+          <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+     <div class="mb-3">
+<label class="form-label">Fournisseur *</label>
+       <select name="fournisseurId" class="form-select" required asp-items="@fournisseurs">
+      <option value="">-- Sélectionner un fournisseur --</option>
+      </select>
+     </div>
+
+      <div class="mb-3">
+             <label class="form-label">Notes (optionnel)</label>
+ <input type="text" name="notes" class="form-control" placeholder="Notes sur la commande..." />
+       </div>
+
+     <hr />
+      <h5><i class="bi bi-box-seam"></i> Produits à commander</h5>
+
+      <div id="lignesContainer">
+   <div class="ligne-produit row g-2 mb-2">
+    <div class="col-md-6">
+      <select name="produitIds" class="form-select" required>
+<option value="">-- Sélectionner un produit --</option>
+     @if (produits != null)
+         {
+    @foreach (var p in produits)
+       {
+  <option value="@p.Id">@p.Display</option>
+ }
+     }
+  </select>
+  </div>
+    <div class="col-md-2">
+       <input type="number" name="quantites" class="form-control" 
+       value="1" min="1" placeholder="Qté" required />
+     </div>
+     <div class="col-md-3">
+        <input type="number" name="prixUnitaires" class="form-control" 
+            step="0.01" min="0.01" placeholder="Prix achat" required />
+  </div>
+    <div class="col-md-1">
+        <button type="button" class="btn btn-danger btn-remove-ligne">
+        <i class="bi bi-trash"></i>
+      </button>
+    </div>
+  </div>
+       </div>
+
+     <button type="button" class="btn btn-outline-primary mb-3" id="btnAddLigne">
+      <i class="bi bi-plus"></i> Ajouter un produit
+       </button>
+
+       <hr />
+     <button type="submit" class="btn btn-success btn-lg">
+          <i class="bi bi-check-circle"></i> Créer la commande
+         </button>
+<a asp-action="Index" class="btn btn-secondary btn-lg">Annuler</a>
+         </form>
+  </div>
+  </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+  const container = document.getElementById('lignesContainer');
+  const btnAdd = document.getElementById('btnAddLigne');
+
+   function createLigne() {
+      const ligne = document.querySelector('.ligne-produit').cloneNode(true);
+      ligne.querySelector('select').value = '';
+        ligne.querySelectorAll('input').forEach(i => i.value = i.type === 'number' && i.placeholder === 'Qté' ? 1 : '');
+          return ligne;
+  }
+
+  btnAdd.addEventListener('click', function() {
+         container.appendChild(createLigne());
+    });
+
+   container.addEventListener('click', function(e) {
+            if (e.target.closest('.btn-remove-ligne')) {
+     const lignes = container.querySelectorAll('.ligne-produit');
+     if (lignes.length > 1) {
+       e.target.closest('.ligne-produit').remove();
+          }
+   }
+  });
+        });
+    </script>
+}

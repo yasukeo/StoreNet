@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Nouvel Employé";
+}
+
+<h2><i class="bi bi-person-plus"></i> Nouvel Employé</h2>
+
+<div class="row">
+ <div class="col-md-8">
+   <div class="card shadow">
+     <div class="card-body">
+    <form asp-action="Create" method="post">
+ <div asp-validation-summary="All" class="alert alert-danger" style="display:none;"></div>
+
+           <div class="row">
+    <div class="col-md-6 mb-3">
+       <label class="form-label">Prénom *</label>
+          <input type="text" name="prenom" class="form-control" required />
+   </div>
+   <div class="col-md-6 mb-3">
+    <label class="form-label">Nom *</label>
+      <input type="text" name="nom" class="form-control" required />
+  </div>
+    </div>
+
+ <div class="mb-3">
+ <label class="form-label">Email *</label>
+<input type="email" name="email" class="form-control" required />
+   </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+  <label class="form-label">Téléphone</label>
+ <input type="text" name="telephone" class="form-control" />
+         </div>
+      <div class="col-md-6 mb-3">
+ <label class="form-label">Poste</label>
+   <input type="text" name="poste" class="form-control" placeholder="Ex: Vendeur, Gérant..." />
+  </div>
+    </div>
+
+  <div class="mb-3">
+<label class="form-label">Rôle *</label>
+     <select name="role" class="form-select" required>
+      <option value="Employe">Employé</option>
+  <option value="Admin">Administrateur</option>
+     </select>
+  <small class="text-muted">Les administrateurs ont accès à toutes les fonctionnalités</small>
+     </div>
+
+       <hr />
+
+    <div class="mb-3">
+          <label class="form-label">Mot de passe *</label>
+<input type="password" name="password" class="form-control" required minlength="6" />
+      <small class="text-muted">Minimum 6 caractères, avec majuscule, minuscule et chiffre</small>
+    </div>
+
+        <hr />
+<div class="d-flex gap-2">
+     <button type="submit" class="btn btn-success">
+     <i class="bi bi-check-circle"></i> Créer l'employé
+       </button>
+      <a asp-action="Index" class="btn btn-secondary">
+ <i class="bi bi-arrow-left"></i> Annuler
+ </a>
+     </div>
+  </form>
+   </div>
+        </div>
+    </div>
+</div>

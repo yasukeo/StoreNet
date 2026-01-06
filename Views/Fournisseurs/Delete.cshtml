@@ -1,0 +1,40 @@
+@model Store.Models.Fournisseur
+@{
+    ViewData["Title"] = "Désactiver - " + Model.Nom;
+}
+
+<h2 class="text-danger"><i class="bi bi-trash"></i> Désactiver le fournisseur</h2>
+
+<div class="card shadow border-danger">
+    <div class="card-body">
+        <div class="alert alert-warning">
+   <i class="bi bi-exclamation-triangle"></i> 
+     <strong>Attention!</strong> Vous allez désactiver ce fournisseur.
+  </div>
+
+     <dl class="row">
+         <dt class="col-sm-3">Nom</dt>
+  <dd class="col-sm-9">@Model.Nom</dd>
+
+    <dt class="col-sm-3">Contact</dt>
+ <dd class="col-sm-9">@(Model.Contact ?? "-")</dd>
+
+       <dt class="col-sm-3">Email</dt>
+   <dd class="col-sm-9">@(Model.Email ?? "-")</dd>
+        </dl>
+
+ <hr />
+
+    <form asp-action="Delete">
+     <input type="hidden" asp-for="Id" />
+    <div class="d-flex gap-2">
+ <button type="submit" class="btn btn-danger">
+<i class="bi bi-trash"></i> Confirmer
+      </button>
+          <a asp-action="Index" class="btn btn-secondary">
+        <i class="bi bi-arrow-left"></i> Annuler
+   </a>
+    </div>
+     </form>
+    </div>
+</div>

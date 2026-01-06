@@ -1,0 +1,129 @@
+@model Store.Models.Vente
+@{
+    ViewData["Title"] = "Vente " + Model.NumeroFacture;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-receipt"></i> @Model.NumeroFacture</h2>
+ <div>
+        <a asp-action="Facture" asp-route-id="@Model.Id" class="btn btn-primary" target="_blank">
+    <i class="bi bi-printer"></i> Imprimer Facture
+    </a>
+     <a asp-action="Index" class="btn btn-secondary">
+  <i class="bi bi-arrow-left"></i> Retour
+ </a>
+    </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+        <div class="card shadow">
+     <div class="card-header">
+   <i class="bi bi-info-circle"></i> Détails de la vente
+   </div>
+ <div class="card-body">
+      <div class="row mb-4">
+      <div class="col-md-6">
+<dl>
+   <dt>N° Facture</dt>
+         <dd><code class="fs-5">@Model.NumeroFacture</code></dd>
+
+<dt>Date</dt>
+     <dd>@Model.DateVente.ToString("dddd dd MMMM yyyy à HH:mm")</dd>
+
+      <dt>Statut</dt>
+         <dd>
+     @switch (Model.Statut)
+       {
+ case Store.Models.StatutVente.Completee:
+     <span class="badge bg-success fs-6">Complétée</span>
+   break;
+    case Store.Models.StatutVente.EnAttente:
+    <span class="badge bg-warning text-dark fs-6">En attente</span>
+   break;
+   case Store.Models.StatutVente.Annulee:
+          <span class="badge bg-danger fs-6">Annulée</span>
+ break;
+      case Store.Models.StatutVente.Remboursee:
+          <span class="badge bg-secondary fs-6">Remboursée</span>
+     break;
+    }
+      </dd>
+       </dl>
+           </div>
+   <div class="col-md-6">
+      <dl>
+       <dt>Client</dt>
+ <dd>@(Model.Client?.NomComplet ?? "Client anonyme")</dd>
+
+        <dt>Vendeur</dt>
+       <dd>@(Model.Vendeur?.NomComplet ?? "-")</dd>
+
+  @if (!string.IsNullOrEmpty(Model.Notes))
+         {
+<dt>Notes</dt>
+   <dd>@Model.Notes</dd>
+      }
+   </dl>
+       </div>
+     </div>
+
+   <h5><i class="bi bi-list"></i> Produits vendus</h5>
+   <div class="table-responsive">
+       <table class="table table-striped">
+     <thead>
+  <tr>
+     <th>Produit</th>
+       <th class="text-center">Quantité</th>
+    <th class="text-end">Prix unitaire</th>
+<th class="text-end">Remise</th>
+    <th class="text-end">Sous-total</th>
+    </tr>
+   </thead>
+      <tbody>
+ @foreach (var ligne in Model.LignesVente)
+     {
+      <tr>
+    <td>
+        <strong>@ligne.Produit.Nom</strong><br />
+         <small class="text-muted">@ligne.Produit.Code</small>
+</td>
+        <td class="text-center">@ligne.Quantite</td>
+    <td class="text-end">@ligne.PrixUnitaire.ToString("C")</td>
+       <td class="text-end">@ligne.Remise.ToString("C")</td>
+<td class="text-end fw-bold">@ligne.SousTotal.ToString("C")</td>
+        </tr>
+        }
+   </tbody>
+    <tfoot class="table-dark">
+         <tr>
+   <td colspan="4" class="text-end">Sous-total:</td>
+ <td class="text-end">@Model.MontantTotal.ToString("C")</td>
+        </tr>
+    @if (Model.Remise > 0)
+       {
+   <tr>
+          <td colspan="4" class="text-end">Remise:</td>
+<td class="text-end text-danger">-@Model.Remise.ToString("C")</td>
+   </tr>
+     }
+    <tr>
+   <td colspan="4" class="text-end fs-5">Total Net:</td>
+      <td class="text-end fs-5 fw-bold">@Model.MontantNet.ToString("C")</td>
+ </tr>
+       </tfoot>
+      </table>
+   </div>
+   </div>
+   </div>
+    </div>
+
+    <div class="col-md-4">
+ <div class="card shadow bg-success text-white">
+    <div class="card-body text-center">
+ <h6 class="text-uppercase">Total</h6>
+   <h1>@Model.MontantNet.ToString("C")</h1>
+            </div>
+ </div>
+    </div>
+</div>

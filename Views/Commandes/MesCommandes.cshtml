@@ -1,0 +1,83 @@
+@model IEnumerable<Store.Models.Commande>
+@{
+    ViewData["Title"] = "Mes Commandes";
+}
+
+<h2><i class="bi bi-clock-history"></i> Mes Commandes</h2>
+
+@if (Model.Any())
+{
+    <div class="row">
+        @foreach (var commande in Model)
+     {
+       <div class="col-md-6 mb-4">
+      <div class="card shadow-sm h-100">
+  <div class="card-header d-flex justify-content-between align-items-center">
+         <span><code>@commande.NumeroCommande</code></span>
+       @switch (commande.Statut)
+  {
+  case Store.Models.StatutCommande.EnAttente:
+    <span class="badge bg-warning text-dark">En attente</span>
+             break;
+   case Store.Models.StatutCommande.Confirmee:
+     <span class="badge bg-info">Confirmée</span>
+        break;
+    case Store.Models.StatutCommande.EnPreparation:
+ <span class="badge bg-primary">En préparation</span>
+   break;
+     case Store.Models.StatutCommande.Expediee:
+     <span class="badge bg-info">Expédiée</span>
+    break;
+case Store.Models.StatutCommande.Livree:
+  <span class="badge bg-success">Livrée</span>
+   break;
+    case Store.Models.StatutCommande.Annulee:
+    <span class="badge bg-danger">Annulée</span>
+   break;
+       case Store.Models.StatutCommande.Retournee:
+    <span class="badge bg-secondary">Retournée</span>
+      break;
+         }
+ </div>
+   <div class="card-body">
+            <p class="text-muted mb-2">
+        <i class="bi bi-calendar"></i> @commande.DateCommande.ToString("dd/MM/yyyy à HH:mm")
+   </p>
+   <p class="mb-2">
+          <strong>@commande.LignesCommande.Count</strong> article(s)
+  </p>
+        @if (commande.DateLivraisonPrevue.HasValue && commande.Statut != Store.Models.StatutCommande.Livree && commande.Statut != Store.Models.StatutCommande.Annulee)
+  {
+<p class="text-muted mb-0">
+           <i class="bi bi-truck"></i> Livraison prévue: @commande.DateLivraisonPrevue.Value.ToString("dd/MM/yyyy")
+     </p>
+    }
+       @if (commande.DateLivraisonEffective.HasValue)
+            {
+   <p class="text-success mb-0">
+   <i class="bi bi-check-circle"></i> Livrée le: @commande.DateLivraisonEffective.Value.ToString("dd/MM/yyyy")
+        </p>
+  }
+ </div>
+   <div class="card-footer d-flex justify-content-between align-items-center">
+ <span class="fs-5 fw-bold text-success">@commande.MontantTotal.ToString("C")</span>
+    <a asp-action="Details" asp-route-id="@commande.Id" class="btn btn-primary">
+     <i class="bi bi-eye"></i> Voir détails
+    </a>
+  </div>
+      </div>
+  </div>
+        }
+    </div>
+}
+else
+{
+  <div class="text-center py-5">
+  <i class="bi bi-bag-x" style="font-size: 5rem; color: #ccc;"></i>
+        <h4 class="mt-4">Aucune commande</h4>
+  <p class="text-muted">Vous n'avez pas encore passé de commande.</p>
+  <a asp-controller="Boutique" asp-action="Index" class="btn btn-primary">
+     <i class="bi bi-shop"></i> Découvrir nos produits
+        </a>
+    </div>
+}

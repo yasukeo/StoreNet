@@ -1,0 +1,245 @@
+@model Store.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-speedometer2"></i> Dashboard</h2>
+    <span class="text-muted">@DateTime.Now.ToString("dddd, dd MMMM yyyy")</span>
+</div>
+
+<!-- Statistiques principales -->
+<div class="row mb-4">
+    <div class="col-md-3">
+  <div class="card bg-primary text-white shadow">
+     <div class="card-body">
+         <div class="d-flex justify-content-between">
+  <div>
+       <h6 class="text-uppercase">Ventes Aujourd'hui</h6>
+   <h2 class="mb-0">@Model.VentesAujourdhui</h2>
+ <small>@Model.ChiffreAffairesAujourdhui.ToString("C")</small>
+       </div>
+              <i class="bi bi-cart-check" style="font-size: 3rem; opacity: 0.3;"></i>
+  </div>
+         </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white shadow">
+       <div class="card-body">
+          <div class="d-flex justify-content-between">
+         <div>
+        <h6 class="text-uppercase">CA du Mois</h6>
+      <h2 class="mb-0">@Model.ChiffreAffairesCeMois.ToString("C")</h2>
+   <small>@Model.VentesCeMois ventes</small>
+          </div>
+     <i class="bi bi-currency-euro" style="font-size: 3rem; opacity: 0.3;"></i>
+ </div>
+ </div>
+  </div>
+    </div>
+    <div class="col-md-3">
+    <div class="card bg-warning text-dark shadow">
+  <div class="card-body">
+      <div class="d-flex justify-content-between">
+          <div>
+  <h6 class="text-uppercase">Commandes</h6>
+  <h2 class="mb-0">@Model.CommandesEnAttente</h2>
+      <small>en attente</small>
+  </div>
+    <i class="bi bi-clock-history" style="font-size: 3rem; opacity: 0.3;"></i>
+       </div>
+  </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white shadow">
+      <div class="card-body">
+  <div class="d-flex justify-content-between">
+<div>
+     <h6 class="text-uppercase">Produits</h6>
+      <h2 class="mb-0">@Model.TotalProduits</h2>
+        <small>@Model.TotalCategories catégories</small>
+        </div>
+     <i class="bi bi-box-seam" style="font-size: 3rem; opacity: 0.3;"></i>
+   </div>
+       </div>
+        </div>
+    </div>
+</div>
+
+<!-- Alertes Stock -->
+@if (Model.AlertesStock.Any())
+{
+    <div class="card border-danger mb-4 shadow-sm">
+        <div class="card-header bg-danger text-white">
+     <i class="bi bi-exclamation-triangle"></i> Alertes Stock (@Model.AlertesStock.Count)
+        </div>
+        <div class="card-body">
+<div class="table-responsive">
+      <table class="table table-sm mb-0">
+        <thead>
+      <tr>
+         <th>Produit</th>
+       <th>Stock actuel</th>
+        <th>Seuil d'alerte</th>
+  <th>Statut</th>
+        <th></th>
+    </tr>
+       </thead>
+  <tbody>
+    @foreach (var alerte in Model.AlertesStock)
+        {
+        <tr>
+     <td>@alerte.ProduitNom</td>
+            <td>@alerte.QuantiteEnStock</td>
+   <td>@alerte.SeuilAlerte</td>
+    <td>
+        @if (alerte.QuantiteEnStock == 0)
+      {
+      <span class="badge bg-danger">Rupture</span>
+}
+          else
+{
+      <span class="badge bg-warning text-dark">Stock faible</span>
+                }
+   </td>
+<td>
+     <a asp-controller="Produits" asp-action="Edit" asp-route-id="@alerte.ProduitId" 
+    class="btn btn-sm btn-outline-primary">
+  <i class="bi bi-pencil"></i>
+   </a>
+     </td>
+     </tr>
+    }
+    </tbody>
+      </table>
+     </div>
+        </div>
+    </div>
+}
+
+<div class="row">
+    <!-- Dernières ventes -->
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+       <span><i class="bi bi-receipt"></i> Dernières Ventes</span>
+                <a asp-controller="Ventes" asp-action="Index" class="btn btn-sm btn-outline-primary">Voir tout</a>
+            </div>
+ <div class="card-body">
+    @if (Model.DernieresVentes.Any())
+      {
+ <div class="list-group list-group-flush">
+  @foreach (var vente in Model.DernieresVentes)
+ {
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+     <strong>@vente.NumeroFacture</strong>
+       <br />
+            <small class="text-muted">@vente.ClientNom - @vente.DateVente.ToString("dd/MM/yyyy HH:mm")</small>
+           </div>
+       <span class="badge bg-success">@vente.MontantNet.ToString("C")</span>
+     </div>
+           }
+  </div>
+     }
+      else
+      {
+<p class="text-muted text-center">Aucune vente récente</p>
+         }
+       </div>
+   </div>
+    </div>
+
+    <!-- Statistiques rapides -->
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+    <div class="card-header">
+    <i class="bi bi-bar-chart"></i> Résumé
+ </div>
+     <div class="card-body">
+    <div class="row text-center">
+        <div class="col-4">
+        <div class="border rounded p-3">
+   <h4 class="text-primary">@Model.CommandesEnCours</h4>
+         <small>Commandes en cours</small>
+ </div>
+ </div>
+    <div class="col-4">
+         <div class="border rounded p-3">
+    <h4 class="text-success">@Model.CommandesLivrees</h4>
+    <small>Commandes livrées</small>
+ </div>
+          </div>
+      <div class="col-4">
+  <div class="border rounded p-3">
+<h4 class="text-info">@Model.AchatsEnAttente</h4>
+      <small>Achats en attente</small>
+       </div>
+     </div>
+                </div>
+ <hr />
+<div class="row text-center">
+    <div class="col-6">
+       <div class="border rounded p-3 bg-light">
+  <h4 class="text-warning">@Model.ProduitsStockFaible</h4>
+       <small>Stock faible</small>
+         </div>
+</div>
+       <div class="col-6">
+     <div class="border rounded p-3 bg-light">
+ <h4 class="text-danger">@Model.ProduitsEnRupture</h4>
+           <small>En rupture</small>
+     </div>
+        </div>
+   </div>
+ </div>
+        </div>
+    </div>
+</div>
+
+<!-- Accès rapides -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card shadow-sm">
+    <div class="card-header">
+   <i class="bi bi-lightning"></i> Actions rapides
+  </div>
+   <div class="card-body">
+                <div class="row">
+   <div class="col-md-2 col-6 text-center mb-3">
+       <a asp-controller="Ventes" asp-action="Create" class="btn btn-outline-success btn-lg w-100">
+  <i class="bi bi-plus-circle"></i><br />Nouvelle Vente
+       </a>
+    </div>
+   <div class="col-md-2 col-6 text-center mb-3">
+ <a asp-controller="Produits" asp-action="Create" class="btn btn-outline-primary btn-lg w-100">
+      <i class="bi bi-box-seam"></i><br />Nouveau Produit
+             </a>
+       </div>
+       <div class="col-md-2 col-6 text-center mb-3">
+  <a asp-controller="Achats" asp-action="Create" class="btn btn-outline-info btn-lg w-100">
+      <i class="bi bi-truck"></i><br />Nouvel Achat
+          </a>
+        </div>
+ <div class="col-md-2 col-6 text-center mb-3">
+              <a asp-controller="Commandes" asp-action="Index" class="btn btn-outline-warning btn-lg w-100">
+         <i class="bi bi-list-check"></i><br />Commandes
+   </a>
+    </div>
+   <div class="col-md-2 col-6 text-center mb-3">
+  <a asp-controller="Fournisseurs" asp-action="Index" class="btn btn-outline-secondary btn-lg w-100">
+     <i class="bi bi-building"></i><br />Fournisseurs
+          </a>
+       </div>
+        <div class="col-md-2 col-6 text-center mb-3">
+ <a asp-controller="Produits" asp-action="Index" asp-route-stockFaible="true" class="btn btn-outline-danger btn-lg w-100">
+   <i class="bi bi-exclamation-diamond"></i><br />Stock faible
+       </a>
+         </div>
+              </div>
+            </div>
+        </div>
+    </div>
+</div>

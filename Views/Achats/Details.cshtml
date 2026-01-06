@@ -1,0 +1,180 @@
+@model Store.Models.Achat
+@{
+    ViewData["Title"] = "Achat " + Model.NumeroCommande;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="bi bi-truck"></i> @Model.NumeroCommande</h2>
+    <a asp-action="Index" class="btn btn-secondary">
+   <i class="bi bi-arrow-left"></i> Retour
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+     <div class="card shadow">
+      <div class="card-header">
+    <i class="bi bi-info-circle"></i> Détails de la commande
+         </div>
+  <div class="card-body">
+   <div class="row mb-4">
+       <div class="col-md-6">
+        <dl>
+     <dt>N° Commande</dt>
+       <dd><code class="fs-5">@Model.NumeroCommande</code></dd>
+
+      <dt>Fournisseur</dt>
+ <dd>
+      <strong>@Model.Fournisseur.Nom</strong><br />
+  <small class="text-muted">@Model.Fournisseur.Email</small>
+    </dd>
+
+       <dt>Date de commande</dt>
+   <dd>@Model.DateCommande.ToString("dd MMMM yyyy")</dd>
+  </dl>
+      </div>
+ <div class="col-md-6">
+ <dl>
+ <dt>Date de réception</dt>
+   <dd>@(Model.DateReception?.ToString("dd MMMM yyyy") ?? "En attente")</dd>
+
+   @if (!string.IsNullOrEmpty(Model.Notes))
+        {
+       <dt>Notes</dt>
+     <dd>@Model.Notes</dd>
+    }
+       </dl>
+  </div>
+        </div>
+
+  <h5><i class="bi bi-list"></i> Produits commandés</h5>
+  <div class="table-responsive">
+   <table class="table table-striped">
+    <thead>
+     <tr>
+      <th>Produit</th>
+            <th class="text-center">Qté commandée</th>
+<th class="text-center">Qté reçue</th>
+ <th class="text-end">Prix unitaire</th>
+   <th class="text-end">Sous-total</th>
+     </tr>
+   </thead>
+   <tbody>
+     @foreach (var ligne in Model.LignesAchat)
+    {
+        <tr>
+      <td>
+   <strong>@ligne.Produit.Nom</strong><br />
+ <small class="text-muted">@ligne.Produit.Code</small>
+    </td>
+   <td class="text-center">@ligne.QuantiteCommandee</td>
+  <td class="text-center">
+           @if (ligne.QuantiteRecue == ligne.QuantiteCommandee)
+     {
+        <span class="text-success">@ligne.QuantiteRecue</span>
+   }
+     else if (ligne.QuantiteRecue > 0)
+   {
+       <span class="text-warning">@ligne.QuantiteRecue</span>
+    }
+   else
+{
+   <span class="text-muted">0</span>
+          }
+        </td>
+     <td class="text-end">@ligne.PrixUnitaire.ToString("C")</td>
+   <td class="text-end fw-bold">@ligne.SousTotal.ToString("C")</td>
+       </tr>
+   }
+ </tbody>
+     <tfoot class="table-dark">
+    <tr>
+     <td colspan="4" class="text-end fs-5">Total:</td>
+    <td class="text-end fs-5 fw-bold">@Model.MontantTotal.ToString("C")</td>
+      </tr>
+ </tfoot>
+   </table>
+     </div>
+    </div>
+   </div>
+    </div>
+
+    <div class="col-md-4">
+        <!-- Statut -->
+  <div class="card shadow mb-4">
+   <div class="card-header">
+   <i class="bi bi-flag"></i> Statut
+   </div>
+    <div class="card-body text-center">
+        @switch (Model.Statut)
+      {
+     case Store.Models.StatutAchat.EnAttente:
+        <span class="badge bg-warning text-dark fs-4">En attente</span>
+      break;
+      case Store.Models.StatutAchat.Commande:
+ <span class="badge bg-info fs-4">Commandé</span>
+   break;
+   case Store.Models.StatutAchat.Expedie:
+<span class="badge bg-primary fs-4">Expédié</span>
+         break;
+    case Store.Models.StatutAchat.Recu:
+   <span class="badge bg-success fs-4">Reçu</span>
+      break;
+case Store.Models.StatutAchat.Annule:
+<span class="badge bg-danger fs-4">Annulé</span>
+ break;
+    case Store.Models.StatutAchat.Retourne:
+   <span class="badge bg-secondary fs-4">Retourné</span>
+    break;
+   }
+   </div>
+  </div>
+
+     <!-- Actions -->
+        @if (Model.Statut != Store.Models.StatutAchat.Recu && Model.Statut != Store.Models.StatutAchat.Annule)
+        {
+  <div class="card shadow mb-4">
+      <div class="card-header">
+    <i class="bi bi-gear"></i> Actions
+  </div>
+<div class="card-body">
+    <form asp-action="UpdateStatut" method="post">
+<input type="hidden" name="id" value="@Model.Id" />
+  <div class="d-grid gap-2">
+ @if (Model.Statut == Store.Models.StatutAchat.EnAttente)
+ {
+<button type="submit" name="nouveauStatut" value="@Store.Models.StatutAchat.Commande" class="btn btn-info">
+       <i class="bi bi-send"></i> Marquer comme commandé
+      </button>
+  }
+       @if (Model.Statut == Store.Models.StatutAchat.Commande)
+          {
+ <button type="submit" name="nouveauStatut" value="@Store.Models.StatutAchat.Expedie" class="btn btn-primary">
+      <i class="bi bi-truck"></i> Marquer comme expédié
+    </button>
+   }
+    @if (Model.Statut == Store.Models.StatutAchat.Expedie || Model.Statut == Store.Models.StatutAchat.Commande)
+  {
+<button type="submit" name="nouveauStatut" value="@Store.Models.StatutAchat.Recu" class="btn btn-success">
+         <i class="bi bi-check-circle"></i> Marquer comme reçu (met à jour le stock)
+  </button>
+      }
+<hr />
+    <button type="submit" name="nouveauStatut" value="@Store.Models.StatutAchat.Annule" class="btn btn-outline-danger">
+   <i class="bi bi-x-circle"></i> Annuler
+     </button>
+   </div>
+ </form>
+    </div>
+  </div>
+        }
+
+        <!-- Total -->
+  <div class="card shadow bg-primary text-white">
+   <div class="card-body text-center">
+   <h6 class="text-uppercase">Total</h6>
+    <h1>@Model.MontantTotal.ToString("C")</h1>
+    </div>
+  </div>
+    </div>
+</div>
